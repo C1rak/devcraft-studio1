@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevCraft Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" id="highlight-theme">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ÜST BAŞLIK VE AMBLEM -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">⚡</div>
+                <div>
+                    <h1>DevCraft Studio</h1>
+                    <p class="subtitle">Gelişmiş metin düzenleme, kod çalıştırma ve şifreleme paneli.</p>
+                </div>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Temayı Değiştir">🌙</button>
+        </header>
+
+        <!-- ANA İKİ SÜTUNLU YAPI -->
+        <div class="workspace">
+            
+            <!-- SOL SÜTUN: GİRİŞ VE İŞLEM BUTONLARI -->
+            <div class="panel left-panel">
+                <div class="panel-title">Giriş Alanı</div>
+                <div class="editor-box">
+                    <textarea id="inputText" placeholder="JavaScript kodunu veya metnini buraya yapıştır..." oninput="updateStats()"></textarea>
+                    <div class="stats-bar">
+                        <span id="charCount">Karakter: 0</span> • 
+                        <span id="wordCount">Kelime: 0</span> • 
+                        <span id="lineCount">Satır: 0</span>
+                    </div>
+                </div>
+
+                <!-- KOD ÇALIŞTIRMA ÖZEL BUTONU -->
+                <div class="tool-section">
+                    <button onclick="runJavaScript()" class="run-code-btn">▶ JavaScript Kodunu Çalıştır</button>
+                </div>
+
+                <!-- Bul ve Değiştir -->
+                <div class="tool-section">
+                    <span class="section-label">Bul & Değiştir</span>
+                    <div class="find-replace-box">
+                        <input type="text" id="findText" placeholder="Aranan...">
+                        <input type="text" id="replaceText" placeholder="Yeni...">
+                        <button onclick="findAndReplace()" class="action-btn">Değiştir</button>
+                    </div>
+                </div>
+
+                <!-- Araç Grupları -->
+                <div class="tool-section">
+                    <span class="section-label">Temel Düzenleme</span>
+                    <div class="button-grid">
+                        <button onclick="cleanSpaces()">Boşlukları Düzenle</button>
+                        <button onclick="removeLineBreaks()">Satırları Birleştir</button>
+                        <button onclick="convertToUpperCase()">BÜYÜK HARF</button>
+                        <button onclick="convertToLowerCase()">küçük harf</button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <span class="section-label">Kod & Dönüştürücüler</span>
+                    <div class="button-grid">
+                        <button onclick="toCamelCase()">camelCase</button>
+                        <button onclick="toSnakeCase()">snake_case</button>
+                        <button onclick="base64Encode()">Base64 Encode</button>
+                        <button onclick="base64Decode()">Base64 Decode</button>
+                        <button onclick="formatJSON()" class="json-btn">JSON Güzelleştir</button>
+                        <button onclick="urlEncode()">URL Encode</button>
+                        <button onclick="urlDecode()">URL Decode</button>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button onclick="clearAll()" class="clear-btn">Tümünü Temizle</button>
+                </div>
+            </div>
+
+            <!-- SAĞ SÜTUN: ÇIKIŞ VE SONUÇ -->
+            <div class="panel right-panel">
+                <div class="panel-title">Çıkış ve Konsol Çıktısı</div>
+                
+                <div class="editor-box output-container-box">
+                    <div class="output-wrapper">
+                        <pre><code id="outputText" class="language-javascript">Sonuç veya kod çıktısı burada görünecek...</code></pre>
+                    </div>
+                </div>
+
+                <div class="output-actions">
+                    <button class="copy-btn" onclick="copyResult()">📋 Sonucu Kopyala</button>
+                    <button class="download-btn" onclick="downloadFile()">💾 Dosya İndir (.txt)</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
